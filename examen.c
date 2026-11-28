@@ -276,3 +276,80 @@ int analizar_token(char *token) {
     return 1;
 }
 
+
+int analizar_linea(char *linea, int numero_linea) {
+    int i = 0;
+    int j = 0;
+    int errores = 0;
+    char token[100];
+
+    while (linea[i] != '\0') {
+
+        if (isspace((unsigned char)linea[i])) {
+            i++;
+        }
+
+        else if (isalnum((unsigned char)linea[i]) ||
+                 linea[i] == '_') {
+
+            j = 0;
+
+            while ((isalnum((unsigned char)linea[i]) ||
+                    linea[i] == '_') && j < 99) {
+                token[j] = linea[i];
+                i++;
+                j++;
+            }
+
+            token[j] = '\0';
+
+            if (!analizar_token(token)) {
+                printf("Error en linea %d: token invalido '%s'\n",
+                       numero_linea, token);
+                errores++;
+            }
+        }
+
+        else if (es_operador(linea[i]) ||
+                 es_parentesis(linea[i]) ||
+                 es_llave(linea[i]) ||
+                 es_finl(linea[i]) ||
+                 es_asignacion(linea[i]) ||
+                 linea[i] == ',') {
+
+            token[0] = linea[i];
+            token[1] = '\0';
+            i++;
+
+            /* Detectar operadores de dos caracteres */
+            if ((token[0] == '=' && linea[i] == '=') ||
+                (token[0] == '!' && linea[i] == '=') ||
+                (token[0] == '<' && linea[i] == '=') ||
+                (token[0] == '>' && linea[i] == '=') ||
+                (token[0] == '&' && linea[i] == '&') ||
+                (token[0] == '|' && linea[i] == '|')) {
+
+                token[1] = linea[i];
+                token[2] = '\0';
+                i++;
+            }
+
+            if (!analizar_token(token)) {
+                printf("Error en linea %d: token invalido '%s'\n",
+                       numero_linea, token);
+                errores++;
+            }
+        }
+
+        else {
+            printf("Error en linea %d: caracter invalido '%c'\n",
+                   numero_linea, linea[i]);
+            errores++;
+            i++;
+        }
+    }
+
+    return errores;
+}
+
+
