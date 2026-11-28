@@ -353,3 +353,44 @@ int analizar_linea(char *linea, int numero_linea) {
 }
 
 
+
+int verificar_estructura(char *linea, int *parentesis,
+                        int *llaves, int numero_linea) {
+    int i = 0;
+    int errores = 0;
+
+    while (linea[i] != '\0') {
+
+        if (linea[i] == '(') {
+            (*parentesis)++;
+        }
+        else if (linea[i] == ')') {
+            (*parentesis)--;
+
+            if (*parentesis < 0) {
+                printf("Error en linea %d: parentesis de cierre sin apertura\n",
+                       numero_linea);
+                errores++;
+                *parentesis = 0;
+            }
+        }
+        else if (linea[i] == '{') {
+            (*llaves)++;
+        }
+        else if (linea[i] == '}') {
+            (*llaves)--;
+
+            if (*llaves < 0) {
+                printf("Error en linea %d: llave de cierre sin apertura\n",
+                       numero_linea);
+                errores++;
+                *llaves = 0;
+            }
+        }
+
+        i++;
+    }
+
+    return errores;
+}
+
