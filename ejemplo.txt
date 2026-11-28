@@ -1,5 +1,0 @@
-
-int edad = 20;
-float promedio = 8.5;
-edad = edad + 10;
-
