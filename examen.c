@@ -428,3 +428,39 @@ int leer_archivo(FILE *archivo) {
     return errores;
 }
 
+int verificar_fin_instruccion(char *linea, int numero_linea) {
+    int estado = 0;
+    int i = strlen(linea) - 1;
+
+    while (i >= 0 && isspace((unsigned char)linea[i])) {
+        i--;
+    }
+
+    if (i < 0) {
+        return 0;
+    }
+
+    if (linea[0] == '#') {
+        return 0;
+    }
+
+    if (linea[i] == '{' || linea[i] == '}') {
+        return 0;
+    }
+
+    if (strncmp(linea, "if", 2) == 0 ||
+        strncmp(linea, "else", 4) == 0 ||
+        strncmp(linea, "while", 5) == 0 ||
+        strncmp(linea, "for", 3) == 0) {
+        return 0;
+    }
+
+    if (linea[i] != ';') {
+        estado = 1;
+        printf("Error en linea %d: falta punto y coma\n",
+               numero_linea);
+    }
+
+    return estado;
+}
+
