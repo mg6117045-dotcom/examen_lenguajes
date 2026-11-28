@@ -394,3 +394,37 @@ int verificar_estructura(char *linea, int *parentesis,
     return errores;
 }
 
+
+
+
+int leer_archivo(FILE *archivo) {
+    char buffer[256];
+    int numero_linea = 0;
+    int errores = 0;
+    int parentesis = 0;
+    int llaves = 0;
+
+    while (fgets(buffer, sizeof(buffer), archivo) != NULL) {
+
+        numero_linea++;
+
+        printf("\nAnalizando linea %d:\n", numero_linea);
+
+        errores += analizar_linea(buffer, numero_linea);
+
+        errores += verificar_estructura(buffer,&parentesis,&llaves,numero_linea);
+    }
+
+    if (parentesis > 0) {
+        printf("Error: faltan cerrar parentesis.\n");
+        errores++;
+    }
+
+    if (llaves > 0) {
+        printf("Error: faltan cerrar llaves.\n");
+        errores++;
+    }
+
+    return errores;
+}
+
