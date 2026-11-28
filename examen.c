@@ -119,6 +119,61 @@ int token_es_numero(char *token) {
 }
 
 
+int token_es_variable(char *token) {
+    int i = 0;
+    int estado = 1;
+
+    if (token[0] == '\0') {
+        return 0;
+    }
+
+    if (!isalpha((unsigned char)token[0]) &&
+        token[0] != '_') {
+        return 0;
+    }
+
+    if (es_tipo(token) || es_palabrar(token)) {
+        return 0;
+    }
+
+    while (token[i] != '\0') {
+
+        if (!isalnum((unsigned char)token[i]) &&
+            token[i] != '_') {
+            estado = 0;
+            break;
+        }
+
+        i++;
+    }
+
+    return estado;
+}
+
+
+
+int token_es_operador(char *token) {
+    int estado = 0;
+
+    if (strcmp(token, "+") == 0 ||
+        strcmp(token, "-") == 0 ||
+        strcmp(token, "*") == 0 ||
+        strcmp(token, "/") == 0 ||
+        strcmp(token, "%") == 0 ||
+        strcmp(token, "==") == 0 ||
+        strcmp(token, "!=") == 0 ||
+        strcmp(token, "<") == 0 ||
+        strcmp(token, ">") == 0 ||
+        strcmp(token, "<=") == 0 ||
+        strcmp(token, ">=") == 0 ||
+        strcmp(token, "&&") == 0 ||
+        strcmp(token, "||") == 0 ||
+        strcmp(token, "!") == 0) {
+        estado = 1;
+    }
+
+    return estado;
+}
 
 
 
