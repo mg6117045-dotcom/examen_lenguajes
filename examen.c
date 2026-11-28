@@ -227,3 +227,52 @@ int token_es_valido(char *token) {
 void print_token(char *token) {
     printf("El token es: %s\n", token);
 }
+
+
+
+int analizar_token(char *token) {
+
+    print_token(token);
+
+    if (token_es_numero(token)) {
+        printf("Es un numero\n");
+    }
+    else if (es_tipo(token)) {
+        printf("Es un tipo de dato\n");
+    }
+    else if (es_palabrar(token)) {
+        printf("Es una palabra reservada\n");
+    }
+    else if (token_es_variable(token)) {
+        printf("Es una variable\n");
+    }
+    else if (token_es_operador(token)) {
+        printf("Es un operador\n");
+    }
+    else if (strlen(token) == 1 &&
+             es_asignacion(token[0])) {
+        printf("Es una asignacion\n");
+    }
+    else if (strlen(token) == 1 &&
+             es_finl(token[0])) {
+        printf("Es fin de instruccion\n");
+    }
+    else if (strlen(token) == 1 &&
+             es_parentesis(token[0])) {
+        printf("Es un parentesis\n");
+    }
+    else if (strlen(token) == 1 &&
+             es_llave(token[0])) {
+        printf("Es una llave\n");
+    }
+    else if (strcmp(token, ",") == 0) {
+        printf("Es una coma\n");
+    }
+    else {
+        printf("Token no valido\n");
+        return 0;
+    }
+
+    return 1;
+}
+
