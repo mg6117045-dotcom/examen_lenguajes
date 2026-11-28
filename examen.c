@@ -4,13 +4,6 @@
 #include <stdlib.h>
 
 
-int main() {
-
-    printf("Analizador de codigo C\n");
-    printf("Iniciando programa...\n");
-
-    return 0;
-}
 
 int es_digito(char c) {
     int estado = 0;
@@ -321,7 +314,7 @@ int analizar_linea(char *linea, int numero_linea) {
             token[1] = '\0';
             i++;
 
-            /* Detectar operadores de dos caracteres */
+            
             if ((token[0] == '=' && linea[i] == '=') ||
                 (token[0] == '!' && linea[i] == '=') ||
                 (token[0] == '<' && linea[i] == '=') ||
@@ -448,10 +441,7 @@ int verificar_fin_instruccion(char *linea, int numero_linea) {
         return 0;
     }
 
-    if (strncmp(linea, "if", 2) == 0 ||
-        strncmp(linea, "else", 4) == 0 ||
-        strncmp(linea, "while", 5) == 0 ||
-        strncmp(linea, "for", 3) == 0) {
+    if (strncmp(linea, "if", 2) == 0 ||strncmp(linea, "else", 4) == 0 ||strncmp(linea, "while", 5) == 0 ||strncmp(linea, "for", 3) == 0) {
         return 0;
     }
 
@@ -462,5 +452,39 @@ int verificar_fin_instruccion(char *linea, int numero_linea) {
     }
 
     return estado;
+}
+
+
+
+int main() {
+
+        FILE *archivo;
+    int errores = 0;
+
+    archivo = fopen("ejemplo.txt", "r");
+
+    if (archivo == NULL) {
+        printf("Error al abrir el archivo ejemplo.txt\n");
+        return 1;
+    }
+
+    printf("Iniciando analisis del archivo...\n");
+
+    errores = leer_archivo(archivo);
+
+    fclose(archivo);
+
+    printf("\n================================\n");
+
+    if (errores > 0) {
+        printf("El codigo NO se ejecuto correctamente.\n");
+        printf("Total de errores encontrados: %d\n", errores);
+    }
+    else {
+        printf("El codigo se ejecuto correctamente.\n");
+        printf("No se encontraron errores.\n");
+    }
+
+    return 0;
 }
 
