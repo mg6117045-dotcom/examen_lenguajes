@@ -74,6 +74,50 @@ int es_tipo(char *token) {
 }
 
 
+int es_palabrar(char *token) {
+    int estado = 0;
+
+    if (strcmp(token, "if") == 0 ||strcmp(token, "else") == 0 ||strcmp(token, "for") == 0 ||strcmp(token, "while") == 0 ||strcmp(token, "return") == 0 ||strcmp(token, "break") == 0 ||strcmp(token, "continue") == 0 ||strcmp(token, "switch") == 0 ||strcmp(token, "case") == 0 ||strcmp(token, "default") == 0) {
+        estado = 1;
+    }
+
+    return estado;
+}
+
+
+
+int token_es_numero(char *token) {
+    int i = 0;
+    int estado = 1;
+    int punto = 0;
+
+    if (token[0] == '\0') {
+        return 0;
+    }
+
+    while (token[i] != '\0') {
+
+        if (es_digito(token[i])) {
+            i++;
+        }
+        else if (token[i] == '.' && punto == 0) {
+            punto = 1;
+            i++;
+        }
+        else {
+            estado = 0;
+            break;
+        }
+    }
+
+    if (token[0] == '.' ||
+        token[strlen(token) - 1] == '.') {
+        estado = 0;
+    }
+
+    return estado;
+}
+
 
 
 
