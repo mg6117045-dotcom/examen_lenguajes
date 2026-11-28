@@ -152,6 +152,17 @@ int token_es_variable(char *token) {
 
 
 
+int es_finl(char c) {
+    int estado = 0;
+
+    if (c == ';') {
+        estado = 1;
+    }
+
+    return estado;
+}
+
+
 int token_es_operador(char *token) {
     int estado = 0;
 
@@ -177,4 +188,38 @@ int token_es_operador(char *token) {
 
 
 
+int token_es_valido(char *token) {
+    int estado = 0;
+
+    if (token_es_numero(token)) {
+        estado = 1;
+    }
+    else if (token_es_variable(token)) {
+        estado = 1;
+    }
+    else if (token_es_operador(token)) {
+        estado = 1;
+    }
+    else if (strlen(token) == 1 &&
+             es_parentesis(token[0])) {
+        estado = 1;
+    }
+    else if (strlen(token) == 1 &&
+             es_llave(token[0])) {
+        estado = 1;
+    }
+    else if (strlen(token) == 1 &&
+             es_finl(token[0])) {
+        estado = 1;
+    }
+    else if (strlen(token) == 1 &&
+             es_asignacion(token[0])) {
+        estado = 1;
+    }
+    else if (strcmp(token, ",") == 0) {
+        estado = 1;
+    }
+
+    return estado;
+}
 
