@@ -223,3 +223,7 @@ int token_es_valido(char *token) {
     return estado;
 }
 
+
+void print_token(char *token) {
+    printf("El token es: %s\n", token);
+}
