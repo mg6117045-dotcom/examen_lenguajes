@@ -3,6 +3,7 @@
 #include <ctype.h>
 #include <stdlib.h>
 
+int verificar_operandos(char *linea, int numero_linea);
 
 
 int es_digito(char c) {
@@ -405,6 +406,8 @@ int leer_archivo(FILE *archivo) {
        errores += verificar_estructura(buffer, &parentesis, &llaves, numero_linea);
 
        errores += verificar_fin_instruccion(buffer, numero_linea);
+
+       errores += verificar_operandos(buffer, numero_linea);
     }
 
     if (parentesis > 0) {
@@ -452,6 +455,103 @@ int verificar_fin_instruccion(char *linea, int numero_linea) {
 
     return estado;
 }
+
+
+
+
+int verificar_operandos(char *linea, int numero_linea) {
+    int i = 0;
+    int espera_valor = 0;
+    int errores = 0;
+
+    while (linea[i] != '\0') {
+
+        if (isspace((unsigned char)linea[i])) {
+            i++;
+        }
+
+       
+        else if (isalnum((unsigned char)linea[i]) ||
+                 linea[i] == '_') {
+
+            while (isalnum((unsigned char)linea[i]) ||
+                   linea[i] == '_') {
+                i++;
+            }
+
+            espera_valor = 0;
+        }
+
+        else if (linea[i] == '(') {
+            espera_valor = 0;
+            i++;
+        }
+
+        
+        else if (linea[i] == '=') {
+
+            if (linea[i + 1] == '=') {
+                i += 2;
+                espera_valor = 1;
+            }
+            else {
+                espera_valor = 1;
+                i++;
+            }
+        }
+
+        
+        else if (linea[i] == '+' || linea[i] == '-' ||
+                 linea[i] == '*' || linea[i] == '/' ||
+                 linea[i] == '%' || linea[i] == '<' ||
+                 linea[i] == '>' || linea[i] == '&' ||
+                 linea[i] == '|') {
+
+            espera_valor = 1;
+
+            /* Saltar operadores dobles como <=, >=, && y || */
+            if ((linea[i] == '<' && linea[i + 1] == '=') ||
+                (linea[i] == '>' && linea[i + 1] == '=') ||
+                (linea[i] == '&' && linea[i + 1] == '&') ||
+                (linea[i] == '|' && linea[i + 1] == '|')) {
+                i += 2;
+            }
+            else {
+                i++;
+            }
+        }
+
+
+        else if (linea[i] == ';') {
+
+            if (espera_valor == 1) {
+                printf("Error en linea %d: falta un operando o valor.\n",
+                       numero_linea);
+                errores++;
+            }
+
+            espera_valor = 0;
+            i++;
+        }
+
+        else {
+            i++;
+        }
+    }
+
+    
+    if (espera_valor == 1) {
+        printf("Error en linea %d: falta un operando o valor.\n",
+               numero_linea);
+        errores++;
+    }
+
+    return errores;
+}
+
+
+
+
 
 
 
