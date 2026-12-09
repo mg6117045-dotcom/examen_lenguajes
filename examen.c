@@ -19,7 +19,7 @@ int es_digito(char c) {
 int es_operador(char c) {
     int estado = 0;
 
-    if (c == '+' || c == '-' || c == '*' || c == '/') {
+    if (c == '+' || c == '-' || c == '*' || c == '/'||c == '%' || c == '<' ||c == '>' || c == '!') {
         estado = 1;
     }
 
@@ -509,7 +509,7 @@ int verificar_operandos(char *linea, int numero_linea) {
 
             espera_valor = 1;
 
-            /* Saltar operadores dobles como <=, >=, && y || */
+           
             if ((linea[i] == '<' && linea[i + 1] == '=') ||
                 (linea[i] == '>' && linea[i + 1] == '=') ||
                 (linea[i] == '&' && linea[i + 1] == '&') ||
@@ -548,8 +548,6 @@ int verificar_operandos(char *linea, int numero_linea) {
 
     return errores;
 }
-
-
 
 
 
