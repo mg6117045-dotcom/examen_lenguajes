@@ -19,7 +19,7 @@ int es_digito(char c) {
 int es_operador(char c) {
     int estado = 0;
 
-    if (c == '+' || c == '-' || c == '*' || c == '/'||c == '%' || c == '<' ||c == '>' || c == '!') {
+    if (c == '+' || c == '-' || c == '*' || c == '/'||c == '%' || c == '<' ||c == '>' || c == '!'|| c == '&') {
         estado = 1;
     }
 
