@@ -488,19 +488,15 @@ int verificar_operandos(char *linea, int numero_linea) {
         }
 
         
-        else if (linea[i] == '=') {
+        
+        else if ((linea[i] == '+' && linea[i + 1] == '+') ||
+                 (linea[i] == '-' && linea[i + 1] == '-')) {
 
-            if (linea[i + 1] == '=') {
-                i += 2;
-                espera_valor = 1;
-            }
-            else {
-                espera_valor = 1;
-                i++;
-            }
+            i += 2;
+            espera_valor = 0;
         }
 
-        
+       
         else if (linea[i] == '+' || linea[i] == '-' ||
                  linea[i] == '*' || linea[i] == '/' ||
                  linea[i] == '%' || linea[i] == '<' ||
@@ -509,17 +505,18 @@ int verificar_operandos(char *linea, int numero_linea) {
 
             espera_valor = 1;
 
-           
             if ((linea[i] == '<' && linea[i + 1] == '=') ||
                 (linea[i] == '>' && linea[i + 1] == '=') ||
                 (linea[i] == '&' && linea[i + 1] == '&') ||
                 (linea[i] == '|' && linea[i + 1] == '|')) {
+
                 i += 2;
             }
             else {
                 i++;
             }
         }
+
 
 
         else if (linea[i] == ';') {
