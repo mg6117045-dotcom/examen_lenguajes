@@ -487,6 +487,17 @@ int verificar_operandos(char *linea, int numero_linea) {
             i++;
         }
 
+                else if (linea[i] == '=') {
+
+            if (linea[i + 1] == '=') {
+                i += 2;
+                espera_valor = 1;
+            }
+            else {
+                espera_valor = 1;
+                i++;
+            }
+        }
         
         
         else if ((linea[i] == '+' && linea[i + 1] == '+') ||
